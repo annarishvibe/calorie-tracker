@@ -1,4 +1,4 @@
-/* Расчёт суточной нормы. Зеркало серверной функции в app.py. */
+/* Стройняшка — расчёт суточной нормы. Зеркало серверной функции в app.py. */
 (function (global) {
   'use strict';
 
@@ -19,15 +19,15 @@
   }
 
   function calculate(input) {
-    var sex = input.sex === 'male' ? 'male' : 'female';
+    var sex = input.sex === "male" ? "male" : "female";
     var age = num(input.age, 30);
     var weight = num(input.weight_kg, 65);
     var height = num(input.height_cm, 170);
-    var activity = ACTIVITY[input.activity_level] ? input.activity_level : 'moderate';
-    var goal = GOAL.hasOwnProperty(input.goal) ? input.goal : 'maintain';
+    var activity = ACTIVITY[input.activity_level] ? input.activity_level : "moderate";
+    var goal = GOAL.hasOwnProperty(input.goal) ? input.goal : "maintain";
     var meals = Math.min(8, Math.max(2, Math.round(num(input.meals_per_day, 4))));
 
-    var bmr = 10 * weight + 6.25 * height - 5 * age + (sex === 'male' ? 5 : -161);
+    var bmr = 10 * weight + 6.25 * height - 5 * age + (sex === "male" ? 5 : -161);
     var maintenance = bmr * ACTIVITY[activity];
     var kcal = Math.max(1200, Math.round(maintenance + GOAL[goal]));
     var protein = Math.round(weight * PROTEIN[goal]);
