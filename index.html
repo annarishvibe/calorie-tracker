@@ -2,294 +2,700 @@
 <html lang="ru" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ккал.Дневник — учёт калорий, календарь приёмов пищи и база блюд">
-  <title>Ккал.Дневник — трекер калорий</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Стройняшка — дневник питания без душноты: КБЖУ по науке, календарь, база 1000+ блюд и оценка состава любого блюда.">
+  <meta name="theme-color" content="#f7f4ee">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Стройняшка">
+  <meta name="format-detection" content="telephone=no">
+  <title>Стройняшка — считай калории без душноты</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <span class="brand-mark"><i class="fa-solid fa-scale-balanced"></i></span>
-        <span class="brand-text"><strong>Ккал.Дневник</strong><small>учёт питания</small></span>
-      </div>
-      <nav class="side-nav" aria-label="Основная навигация">
-        <button class="nav-item" type="button" data-view="tracker"><i class="fa-solid fa-calendar-days"></i><span>Дневник</span></button>
-        <button class="nav-item" type="button" data-view="foods"><i class="fa-solid fa-bowl-food"></i><span>База блюд</span></button>
-        <button class="nav-item" type="button" data-view="settings"><i class="fa-solid fa-gear"></i><span>Настройки</span></button>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============================== ЛЕНДИНГ ============================== -->
+  <div class="page" data-page="landing">
+    <header class="site-header">
+      <a class="logo" href="?page=landing" data-goto="landing">
+        <span class="logo-mark"><span></span></span>
+        <span class="logo-text">Стройняшка</span>
+      </a>
+      <nav class="site-nav">
+        <a href="#why" class="site-link">Почему мы</a>
+        <a href="#how" class="site-link">Как работает</a>
+        <a href="#foods" class="site-link">База</a>
+        <a href="#estimate" class="site-link">Оценка блюда</a>
       </nav>
-      <div class="sidebar-foot">
-        <div class="user-chip" id="user-chip"><i class="fa-regular fa-circle-user"></i><span>Не вошли в аккаунт</span></div>
-        <button class="btn btn-ghost btn-block" type="button" id="sign-out"><i class="fa-solid fa-right-from-bracket"></i> Выйти</button>
-        <div class="sidebar-author">Разработала Анна Аришина</div>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Сменить тему">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="btn btn-ghost install-btn hidden" type="button" data-install>
+          <i class="fa-solid fa-arrow-down-to-bracket"></i> Установить
+        </button>
+        <button class="btn btn-ghost" type="button" data-goto="login">Войти</button>
+        <button class="btn btn-primary" type="button" data-goto="register">Начать</button>
       </div>
-    </aside>
+      <button class="icon-btn burger" type="button" data-menu-toggle aria-label="Меню">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </header>
 
-    <div class="main-column">
-      <header class="topbar">
-        <div>
-          <h1 id="topbar-title">Дневник</h1>
-          <span class="topbar-sub" id="topbar-date"></span>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow reveal"><span class="pulse-dot"></span> трекер калорий, который не бесит</div>
+          <h1 class="hero-title reveal">
+            Ешь. Считай.<br>
+            <span class="accent-word">Стройней.</span>
+          </h1>
+          <p class="hero-sub reveal">
+            «Стройняшка» — дневник питания без чувства вины и таблиц из Excel.
+            Анкета за минуту, КБЖУ по науке, база на 1000+ блюд и оценка состава
+            для чего угодно — от шаурмы до бабушкиных котлет.
+          </p>
+          <div class="hero-cta reveal">
+            <button class="btn btn-primary btn-lg" type="button" data-goto="register">
+              Начать бесплатно <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-outline btn-lg" type="button" data-goto="login">
+              У меня есть аккаунт
+            </button>
+          </div>
+          <div class="hero-stats reveal">
+            <div><strong data-food-stat>1000+</strong><span>блюд в базе</span></div>
+            <div><strong>2 мин</strong><span>на настройку</span></div>
+            <div><strong>0 ₽</strong><span>навсегда</span></div>
+          </div>
         </div>
-        <div class="topbar-actions">
-          <label class="inline-field">
-            <i class="fa-solid fa-palette"></i>
-            <select id="header-theme" aria-label="Тема оформления">
-              <option value="light">Светлая</option>
-              <option value="dark">Тёмная</option>
-              <option value="system">Системная</option>
-            </select>
-          </label>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orb orb-a"></div>
+          <div class="orb orb-b"></div>
+          <div class="scene">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+            <div class="plate">
+              <div class="plate-inner">
+                <span class="plate-emoji">🥗</span>
+              </div>
+            </div>
+            <div class="float-card fc-kcal">
+              <span class="fc-label">сегодня</span>
+              <strong>1 640</strong>
+              <span class="fc-sub">из 2 100 ккал</span>
+            </div>
+            <div class="float-card fc-protein">
+              <span class="dot dot-p"></span> белки <strong>112 г</strong>
+            </div>
+            <div class="float-card fc-fat">
+              <span class="dot dot-f"></span> жиры <strong>68 г</strong>
+            </div>
+            <div class="float-card fc-carbs">
+              <span class="dot dot-c"></span> углеводы <strong>190 г</strong>
+            </div>
+            <div class="float-pill">−4,2 кг за месяц</div>
+          </div>
         </div>
-      </header>
+      </section>
 
-      <main class="content">
-        <section class="view" id="view-auth">
-          <div class="auth-layout">
-            <div class="card auth-intro">
-              <p class="eyebrow">Личный дневник питания</p>
-              <h2>Считайте калории спокойно</h2>
-              <p>Анкета рассчитает вашу норму, календарь покажет дни с записями, а база блюд поможет быстро добавить приём пищи. Данные хранятся в вашем аккаунте Supabase.</p>
-              <ul class="tick-list">
-                <li><i class="fa-solid fa-check"></i> Норма КБЖУ по формуле Миффлина — Сан Жеора</li>
-                <li><i class="fa-solid fa-check"></i> Приёмы пищи по дням и граммы порций</li>
-                <li><i class="fa-solid fa-check"></i> Свои блюда и избранное</li>
-              </ul>
-              <div class="auth-status" id="auth-message" role="status"></div>
-              <button class="link-button hidden" type="button" id="resend-confirmation">Отправить письмо подтверждения повторно</button>
-            </div>
-            <div class="card">
-              <div class="tabs" role="tablist">
-                <button class="tab active" type="button" data-auth-tab="login">Вход</button>
-                <button class="tab" type="button" data-auth-tab="register">Регистрация</button>
-              </div>
-              <div id="auth-panel-login">
-                <form id="login-form" novalidate>
-                  <label class="field"><span>Email</span><input id="login-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-                  <label class="field"><span>Пароль</span><input id="login-password" type="password" autocomplete="current-password" required placeholder="Не менее 6 символов"></label>
-                  <button class="btn btn-primary btn-block" type="submit" id="login-submit"><i class="fa-solid fa-right-to-bracket"></i> Войти</button>
-                </form>
-                <button class="link-button" type="button" id="forgot-password">Забыли пароль?</button>
-              </div>
-              <div id="auth-panel-register" class="hidden">
-                <form id="register-form" novalidate>
-                  <label class="field"><span>Как вас зовут</span><input id="register-name" type="text" autocomplete="name" required placeholder="Анна"></label>
-                  <label class="field"><span>Email</span><input id="register-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-                  <label class="field"><span>Пароль</span><input id="register-password" type="password" autocomplete="new-password" required minlength="6" placeholder="Не менее 6 символов"></label>
-                  <label class="field"><span>Повторите пароль</span><input id="register-confirm" type="password" autocomplete="new-password" required minlength="6"></label>
-                  <button class="btn btn-primary btn-block" type="submit" id="register-submit"><i class="fa-solid fa-user-plus"></i> Создать аккаунт</button>
-                </form>
-                <p class="hint">После регистрации откроется анкета, где мы рассчитаем вашу норму.</p>
-              </div>
-            </div>
-          </div>
-        </section>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>завтрак</span><span>•</span><span>обед</span><span>•</span><span>перекус</span><span>•</span><span>ужин</span><span>•</span>
+          <span>без чувства вины</span><span>•</span><span>КБЖУ по науке</span><span>•</span><span>1000+ блюд</span><span>•</span>
+          <span>завтрак</span><span>•</span><span>обед</span><span>•</span><span>перекус</span><span>•</span><span>ужин</span><span>•</span>
+          <span>без чувства вины</span><span>•</span><span>КБЖУ по науке</span><span>•</span><span>1000+ блюд</span><span>•</span>
+        </div>
+      </div>
 
-        <section class="view hidden" id="view-onboarding">
-          <div class="page-heading">
-            <div>
-              <p class="eyebrow">Шаг первый</p>
-              <h2>Расскажите о себе</h2>
-              <p class="muted">Эти данные нужны, чтобы рассчитать суточную норму и разделить её на приёмы пищи.</p>
-            </div>
-          </div>
-          <form id="onboarding-form" class="onboarding-layout" novalidate>
-            <div class="card form-card">
-              <h3><i class="fa-solid fa-id-card"></i> Анкета</h3>
-              <div class="form-grid">
-                <label class="field field-wide"><span>Имя</span><input id="onb-name" type="text" autocomplete="name" placeholder="Как к вам обращаться"></label>
-                <label class="field"><span>Пол</span><select id="onb-sex"><option value="female">Женский</option><option value="male">Мужской</option></select></label>
-                <label class="field"><span>Возраст, лет</span><input id="onb-age" type="number" min="10" max="120" value="30" required></label>
-                <label class="field"><span>Вес, кг</span><input id="onb-weight" type="number" min="20" max="400" step="0.1" value="65" required></label>
-                <label class="field"><span>Рост, см</span><input id="onb-height" type="number" min="100" max="250" step="0.1" value="170" required></label>
-                <label class="field"><span>Активность</span><select id="onb-activity">
-                  <option value="sedentary">Сидячая работа</option>
-                  <option value="light">Лёгкая: прогулки 1–3 раза в неделю</option>
-                  <option value="moderate" selected>Умеренная: тренировки 3–5 раз</option>
-                  <option value="active">Высокая: тренировки 6–7 раз</option>
-                  <option value="very_active">Очень высокая: физическая работа</option>
-                </select></label>
-                <label class="field"><span>Цель</span><select id="onb-goal">
-                  <option value="lose">Похудеть</option><option value="maintain" selected>Поддерживать вес</option><option value="gain">Набрать массу</option>
-                </select></label>
-                <label class="field field-wide"><span>Сколько приёмов пищи в день</span>
-                  <div class="stepper">
-                    <button class="btn btn-ghost stepper-btn" type="button" data-step="-1" aria-label="Уменьшить">−</button>
-                    <input id="onb-meals" type="number" min="2" max="8" value="4" required>
-                    <button class="btn btn-ghost stepper-btn" type="button" data-step="1" aria-label="Увеличить">+</button>
-                  </div>
-                </label>
-              </div>
-              <button class="btn btn-primary btn-block" type="submit" id="onb-save"><i class="fa-solid fa-check"></i> Сохранить и открыть дневник</button>
-            </div>
-            <aside class="card summary-card">
-              <h3><i class="fa-solid fa-calculator"></i> Ваша норма</h3>
-              <p class="muted">Расчёт обновляется при изменении полей.</p>
-              <div class="big-number"><span id="onb-kcal">—</span><small>ккал / сутки</small></div>
-              <div class="progress-track"><div class="progress-fill" id="onb-progress" style="width:0%"></div></div>
-              <dl class="metric-list">
-                <div><dt>Базальный обмен</dt><dd id="onb-bmr">—</dd></div>
-                <div><dt>Поддержание веса</dt><dd id="onb-maint">—</dd></div>
-                <div><dt>На один приём</dt><dd id="onb-per-meal">—</dd></div>
-              </dl>
-              <div class="macro-row">
-                <div><span>Белки</span><strong id="onb-protein">—</strong><small>г</small></div>
-                <div><span>Жиры</span><strong id="onb-fat">—</strong><small>г</small></div>
-                <div><span>Углеводы</span><strong id="onb-carbs">—</strong><small>г</small></div>
-              </div>
-              <p class="hint">Формула Миффлина — Сан Жеора даёт ориентир. При необходимости цель можно скорректировать в настройках.</p>
-            </aside>
-          </form>
-        </section>
+      <section class="section" id="why">
+        <div class="section-head reveal">
+          <span class="eyebrow">почему Стройняшка</span>
+          <h2>Не очередная таблица.<br>Инструмент, в который хочется заходить.</h2>
+        </div>
+        <div class="bento">
+          <article class="bento-card bento-wide reveal">
+            <div class="bento-icon"><i class="fa-solid fa-calculator"></i></div>
+            <h3>Норма по науке, а не с потолка</h3>
+            <p>Формула Миффлина — Сан Жеора, коэффициент активности и поправка на цель.
+              Считаем калории и БЖУ под тебя — и показываем, сколько это на один приём пищи.</p>
+            <div class="bento-chips"><span>Миффлин — Сан Жеор</span><span>5 уровней активности</span><span>3 цели</span></div>
+          </article>
+          <article class="bento-card reveal">
+            <div class="bento-icon"><i class="fa-regular fa-calendar-check"></i></div>
+            <h3>Календарь-дневник</h3>
+            <p>Отмечай дни, копируй вчерашний рацион одним кликом и смотри неделю целиком.</p>
+          </article>
+          <article class="bento-card reveal">
+            <div class="bento-icon"><i class="fa-solid fa-bowl-food"></i></div>
+            <h3>1000+ блюд</h3>
+            <p>Овощи, белки, крупы, молочка, фастфуд и готовые блюда. Плюс свои рецепты.</p>
+          </article>
+          <article class="bento-card bento-accent reveal">
+            <div class="bento-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Оценка состава</h3>
+            <p>Нет блюда в базе? Введи название — «Стройняшка» прикинет КБЖУ по ингредиентам и способу приготовления.</p>
+          </article>
+          <article class="bento-card reveal">
+            <div class="bento-icon"><i class="fa-solid fa-circle-half-stroke"></i></div>
+            <h3>Светло и темно</h3>
+            <p>Две темы, аккуратные анимации и интерфейс, который не устаёт глаза.</p>
+          </article>
+          <article class="bento-card bento-wide reveal">
+            <div class="bento-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Данные только твои</h3>
+            <p>Каждая запись защищена политиками Row Level Security в Supabase.
+              Никто, кроме тебя, не увидит дневник, профиль и свои блюда.</p>
+            <div class="bento-chips"><span>Supabase Auth</span><span>RLS</span><span>экспорт в CSV</span></div>
+          </article>
+        </div>
+      </section>
 
-        <section class="view hidden" id="view-tracker">
-          <div class="tracker-grid">
-            <div class="card calendar-card">
-              <div class="card-head">
-                <h3><i class="fa-solid fa-calendar"></i> Календарь</h3>
-                <div class="head-actions">
-                  <button class="icon-button" type="button" id="calendar-prev" aria-label="Предыдущий месяц"><i class="fa-solid fa-chevron-left"></i></button>
-                  <button class="icon-button" type="button" id="calendar-today">Сегодня</button>
-                  <button class="icon-button" type="button" id="calendar-next" aria-label="Следующий месяц"><i class="fa-solid fa-chevron-right"></i></button>
-                </div>
-              </div>
-              <div class="calendar-month" id="calendar-month"></div>
-              <div class="calendar-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
-              <div class="calendar-grid" id="calendar-grid"></div>
-              <div class="calendar-legend"><span class="legend-dot"></span> Есть записи о еде</div>
-            </div>
-            <div class="card day-card">
-              <div class="card-head">
-                <div><h3 id="day-title">Сегодня</h3><span class="muted" id="day-subtitle"></span></div>
-                <div class="head-actions">
-                  <button class="icon-button" type="button" id="copy-previous" title="Скопировать предыдущий день"><i class="fa-solid fa-copy"></i></button>
-                  <button class="icon-button" type="button" id="clear-day" title="Очистить день"><i class="fa-solid fa-trash-can"></i></button>
-                </div>
-              </div>
-              <div class="day-totals">
-                <div class="totals-line"><strong id="totals-kcal">0</strong><span>ккал из <span id="totals-target">0</span></span></div>
-                <div class="progress-track"><div class="progress-fill" id="progress-bar" style="width:0%"></div></div>
-                <div class="macro-row">
-                  <div><span>Белки</span><strong id="totals-protein">0</strong><small>г</small></div>
-                  <div><span>Жиры</span><strong id="totals-fat">0</strong><small>г</small></div>
-                  <div><span>Углеводы</span><strong id="totals-carbs">0</strong><small>г</small></div>
-                </div>
-              </div>
-              <div class="meals" id="meals-container"></div>
-            </div>
+      <section class="section" id="how">
+        <div class="section-head reveal">
+          <span class="eyebrow">как это работает</span>
+          <h2>Три шага — и ты в деле.</h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Заполни анкету</h3>
+            <p>Пол, возраст, рост, вес, активность и цель. Минута — и норма готова.</p>
           </div>
-          <div class="card week-card">
-            <div class="card-head"><h3><i class="fa-solid fa-chart-column"></i> Последние 7 дней</h3></div>
-            <div id="week-summary" class="week-summary"></div>
+          <div class="step reveal">
+            <span class="step-num">02</span>
+            <h3>Добавляй еду</h3>
+            <p>Ищи в базе, взвешивай порцию или оценивай незнакомое блюдо на лету.</p>
           </div>
-        </section>
+          <div class="step reveal">
+            <span class="step-num">03</span>
+            <h3>Смотри прогресс</h3>
+            <p>Календарь, неделя и дневные итоги показывают картину без самобичевания.</p>
+          </div>
+        </div>
+      </section>
 
-        <section class="view hidden" id="view-foods">
-          <div class="card">
-            <div class="card-head"><h3><i class="fa-solid fa-magnifying-glass"></i> База блюд</h3><span class="muted" id="food-count"></span></div>
-            <div class="filters">
-              <label class="field"><span>Поиск</span><input id="food-search" type="search" placeholder="Например, гречка или курица"></label>
-              <label class="field"><span>Категория</span><select id="food-category"></select></label>
-            </div>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>Блюдо</th><th>Категория</th><th>Ккал / 100 г</th><th>Б</th><th>Ж</th><th>У</th><th>Порция</th><th></th></tr></thead>
-                <tbody id="foods-table-body"></tbody>
-              </table>
-            </div>
-            <button class="btn btn-ghost btn-block hidden" type="button" id="foods-more">Показать ещё</button>
-          </div>
-          <div class="card" style="margin-top:18px">
-            <div class="card-head"><h3><i class="fa-solid fa-plus"></i> Своё блюдо</h3></div>
-            <p class="muted">КБЖУ указываются на 100 г продукта. Блюдо сохранится в вашем аккаунте Supabase.</p>
-            <form id="custom-food-form" class="form-grid compact" novalidate>
-              <label class="field field-wide"><span>Название</span><input id="cf-name" type="text" required placeholder="Например, домашний суп"></label>
-              <label class="field"><span>Категория</span><input id="cf-category" type="text" value="Свои блюда"></label>
-              <label class="field"><span>Ккал</span><input id="cf-kcal" type="number" min="0" step="0.1" required></label>
-              <label class="field"><span>Белки, г</span><input id="cf-protein" type="number" min="0" step="0.1" required></label>
-              <label class="field"><span>Жиры, г</span><input id="cf-fat" type="number" min="0" step="0.1" required></label>
-              <label class="field"><span>Углеводы, г</span><input id="cf-carbs" type="number" min="0" step="0.1" required></label>
-              <label class="field"><span>Порция, г</span><input id="cf-serving" type="number" min="1" step="1" value="100"></label>
-              <button class="btn btn-primary" type="submit" id="cf-save"><i class="fa-solid fa-floppy-disk"></i> Сохранить блюдо</button>
+      <section class="section" id="foods">
+        <div class="section-head reveal">
+          <span class="eyebrow">база блюд</span>
+          <h2>Всё, что реально едят.</h2>
+          <p class="section-sub">От огурца до шаурмы. Категории, поиск и КБЖУ на 100 грамм.</p>
+        </div>
+        <div class="category-grid" id="landing-categories"></div>
+      </section>
+
+      <section class="section estimate-section" id="estimate">
+        <div class="estimate-card reveal">
+          <div class="estimate-copy">
+            <span class="eyebrow">попробуй без регистрации</span>
+            <h2>Оценка блюда</h2>
+            <p>Введи название — например, «паста карбонара» или «куриная грудка на гриле» — и получи примерные КБЖУ на 100 г.</p>
+            <form class="estimate-form" id="landing-estimate-form">
+              <input id="landing-estimate-input" type="text" placeholder="Название блюда" autocomplete="off">
+              <button class="btn btn-primary" type="submit">Оценить</button>
             </form>
+            <p class="estimate-hint">Это приблизительная оценка. Точные цифры — в дневнике.</p>
           </div>
-        </section>
-
-        <section class="view hidden" id="view-settings">
-          <div class="settings-grid">
-            <div class="card">
-              <div class="card-head"><h3><i class="fa-solid fa-user-gear"></i> Анкета и цели</h3></div>
-              <form id="settings-form" class="form-grid" novalidate>
-                <label class="field field-wide"><span>Имя</span><input id="set-name" type="text"></label>
-                <label class="field"><span>Пол</span><select id="set-sex"><option value="female">Женский</option><option value="male">Мужской</option></select></label>
-                <label class="field"><span>Возраст</span><input id="set-age" type="number" min="10" max="120"></label>
-                <label class="field"><span>Вес, кг</span><input id="set-weight" type="number" min="20" max="400" step="0.1"></label>
-                <label class="field"><span>Рост, см</span><input id="set-height" type="number" min="100" max="250" step="0.1"></label>
-                <label class="field"><span>Активность</span><select id="set-activity">
-                  <option value="sedentary">Сидячая работа</option><option value="light">Лёгкая</option>
-                  <option value="moderate">Умеренная</option><option value="active">Высокая</option><option value="very_active">Очень высокая</option>
-                </select></label>
-                <label class="field"><span>Цель</span><select id="set-goal">
-                  <option value="lose">Похудеть</option><option value="maintain">Поддерживать</option><option value="gain">Набрать массу</option>
-                </select></label>
-                <label class="field"><span>Приёмов пищи</span><input id="set-meals" type="number" min="2" max="8"></label>
-                <label class="field"><span>Тема</span><select id="set-theme">
-                  <option value="light">Светлая</option><option value="dark">Тёмная</option><option value="system">Системная</option>
-                </select></label>
-                <label class="checkbox field-wide"><input id="set-manual" type="checkbox"><span>Задавать норму вручную</span></label>
-                <div class="manual-targets hidden" id="manual-targets">
-                  <label class="field"><span>Ккал</span><input id="set-kcal" type="number" min="800" max="10000"></label>
-                  <label class="field"><span>Белки, г</span><input id="set-protein" type="number" min="0"></label>
-                  <label class="field"><span>Жиры, г</span><input id="set-fat" type="number" min="0"></label>
-                  <label class="field"><span>Углеводы, г</span><input id="set-carbs" type="number" min="0"></label>
-                </div>
-                <button class="btn btn-primary btn-block" type="submit" id="set-save"><i class="fa-solid fa-floppy-disk"></i> Сохранить изменения</button>
-              </form>
-            </div>
-            <div class="settings-side">
-              <div class="card">
-                <div class="card-head"><h3><i class="fa-solid fa-key"></i> Пароль</h3></div>
-                <form id="password-form" novalidate>
-                  <label class="field"><span>Новый пароль</span><input id="pwd-new" type="password" minlength="6" autocomplete="new-password"></label>
-                  <label class="field"><span>Повторите</span><input id="pwd-confirm" type="password" minlength="6" autocomplete="new-password"></label>
-                  <button class="btn btn-ghost btn-block" type="submit" id="pwd-save">Обновить пароль</button>
-                </form>
-              </div>
-              <div class="card">
-                <div class="card-head"><h3><i class="fa-solid fa-file-arrow-down"></i> Данные</h3></div>
-                <p class="muted">Выгрузите весь дневник в CSV для Excel или другой таблицы.</p>
-                <button class="btn btn-ghost btn-block" type="button" id="export-csv"><i class="fa-solid fa-download"></i> Экспорт в CSV</button>
-              </div>
+          <div class="estimate-result" id="landing-estimate-result">
+            <div class="estimate-placeholder">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Здесь появится результат</span>
             </div>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
-      <footer class="footer">
-        <span>© 2026 Ккал.Дневник · Разработала <strong>Анна Аришина</strong></span>
-        <a href="https://github.com/annarishvibe/calorie-tracker" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Исходный код</a>
-      </footer>
+      <section class="cta-band reveal">
+        <div class="cta-glow"></div>
+        <h2>Хватит считать в голове.</h2>
+        <p>Заведи дневник за минуту — первый день бесплатно, второй тоже.</p>
+        <button class="btn btn-primary btn-lg" type="button" data-goto="register">Создать аккаунт</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a class="logo" href="?page=landing" data-goto="landing">
+          <span class="logo-mark"><span></span></span>
+          <span class="logo-text">Стройняшка</span>
+        </a>
+        <p>Считай калории без душноты.</p>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Стройняшка</span>
+        <span>Сделала Анна Аришина · <a href="https://github.com/annarishvibe" target="_blank" rel="noopener">annarishvibe</a></span>
+        <a href="https://github.com/annarishvibe/calorie-tracker" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================== ВХОД ============================== -->
+  <div class="page auth-page" data-page="login">
+    <div class="auth-split">
+      <div class="auth-panel">
+        <a class="logo auth-logo" href="?page=landing" data-goto="landing">
+          <span class="logo-mark"><span></span></span>
+          <span class="logo-text">Стройняшка</span>
+        </a>
+        <div class="auth-form-wrap">
+          <span class="eyebrow">с возвращением</span>
+          <h1>Вход</h1>
+          <p class="auth-sub">Продолжим с того места, где остановились.</p>
+          <form id="login-form" novalidate>
+            <label class="field">
+              <span>Email</span>
+              <input id="login-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </label>
+            <label class="field">
+              <span>Пароль</span>
+              <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            </label>
+            <div class="auth-row">
+              <button class="link-btn" type="button" id="forgot-password">Забыли пароль?</button>
+            </div>
+            <div class="form-message" id="login-message"></div>
+            <button class="btn btn-primary btn-block btn-lg" type="submit" id="login-submit">Войти</button>
+            <button class="btn btn-ghost btn-block hidden" type="button" id="resend-confirmation">
+              Отправить письмо подтверждения ещё раз
+            </button>
+          </form>
+          <p class="auth-switch">Нет аккаунта? <button class="link-btn" type="button" data-goto="register">Зарегистрироваться</button></p>
+        </div>
+        <div class="auth-theme">
+          <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Сменить тему">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </div>
+      <aside class="auth-art" aria-hidden="true">
+        <div class="auth-art-glow"></div>
+        <div class="auth-art-scene">
+          <div class="mini-ring"></div>
+          <div class="mini-plate">🍽️</div>
+          <div class="quote-card">
+            <p>«Наконец-то дневник, который не орёт на меня за кусок торта».</p>
+            <span>— каждая вторая Стройняшка</span>
+          </div>
+        </div>
+      </aside>
     </div>
   </div>
 
+  <!-- ============================== РЕГИСТРАЦИЯ ============================== -->
+  <div class="page auth-page" data-page="register">
+    <div class="auth-split">
+      <div class="auth-panel">
+        <a class="logo auth-logo" href="?page=landing" data-goto="landing">
+          <span class="logo-mark"><span></span></span>
+          <span class="logo-text">Стройняшка</span>
+        </a>
+        <div class="auth-form-wrap">
+          <span class="eyebrow">поехали</span>
+          <h1>Регистрация</h1>
+          <p class="auth-sub">Минута — и у тебя будет личный дневник питания.</p>
+          <form id="register-form" novalidate>
+            <label class="field">
+              <span>Как тебя звать</span>
+              <input id="register-name" type="text" autocomplete="nickname" placeholder="Имя" required>
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input id="register-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </label>
+            <label class="field">
+              <span>Пароль</span>
+              <input id="register-password" type="password" autocomplete="new-password" placeholder="Минимум 6 символов" required>
+            </label>
+            <label class="field">
+              <span>Пароль ещё раз</span>
+              <input id="register-confirm" type="password" autocomplete="new-password" placeholder="Повтори пароль" required>
+            </label>
+            <div class="form-message" id="register-message"></div>
+            <button class="btn btn-primary btn-block btn-lg" type="submit" id="register-submit">Создать аккаунт</button>
+            <p class="auth-fineprint">Регистрируясь, ты соглашаешься считать калории без драмы.</p>
+          </form>
+          <p class="auth-switch">Уже есть аккаунт? <button class="link-btn" type="button" data-goto="login">Войти</button></p>
+        </div>
+        <div class="auth-theme">
+          <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Сменить тему">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </div>
+      <aside class="auth-art" aria-hidden="true">
+        <div class="auth-art-glow"></div>
+        <div class="auth-art-scene">
+          <div class="mini-ring"></div>
+          <div class="mini-plate">🥑</div>
+          <div class="quote-card">
+            <p>«1000+ блюд, календарь и ноль осуждения. Что ещё нужно?»</p>
+            <span>— отдел маркетинга Стройняшки</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ============================== АНКЕТА ============================== -->
+  <div class="page onboarding-page" data-page="onboarding">
+    <header class="onboarding-head">
+      <a class="logo" href="?page=landing" data-goto="landing">
+        <span class="logo-mark"><span></span></span>
+        <span class="logo-text">Стройняшка</span>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Сменить тему">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </header>
+    <main class="onboarding-layout">
+      <section class="onboarding-form-card">
+        <span class="eyebrow">шаг 1 из 1</span>
+        <h1>Расскажи о себе</h1>
+        <p class="section-sub">Эти данные нужны только для расчёта нормы. Их видишь только ты.</p>
+        <form id="onboarding-form" novalidate>
+          <div class="form-grid">
+            <label class="field field-wide">
+              <span>Имя</span>
+              <input id="onb-name" type="text" placeholder="Как к тебе обращаться">
+            </label>
+            <div class="field field-wide">
+              <span>Пол</span>
+              <div class="chip-group" data-chip-group="onb-sex">
+                <button class="chip" type="button" data-value="female">Женский</button>
+                <button class="chip" type="button" data-value="male">Мужской</button>
+              </div>
+            </div>
+            <label class="field"><span>Возраст</span><input id="onb-age" type="number" min="10" max="120" value="30"></label>
+            <label class="field"><span>Вес, кг</span><input id="onb-weight" type="number" min="20" max="400" step="0.1" value="65"></label>
+            <label class="field"><span>Рост, см</span><input id="onb-height" type="number" min="100" max="250" step="0.1" value="170"></label>
+            <label class="field">
+              <span>Активность</span>
+              <select id="onb-activity">
+                <option value="sedentary">Сидячая</option>
+                <option value="light">Лёгкая</option>
+                <option value="moderate" selected>Средняя</option>
+                <option value="active">Высокая</option>
+                <option value="very_active">Очень высокая</option>
+              </select>
+            </label>
+            <div class="field field-wide">
+              <span>Цель</span>
+              <div class="chip-group" data-chip-group="onb-goal">
+                <button class="chip" type="button" data-value="lose">Похудеть</button>
+                <button class="chip" type="button" data-value="maintain">Держать</button>
+                <button class="chip" type="button" data-value="gain">Набрать</button>
+              </div>
+            </div>
+            <div class="field field-wide">
+              <span>Приёмов пищи в день</span>
+              <div class="stepper">
+                <button class="stepper-btn" type="button" data-step="-1" aria-label="Меньше"><i class="fa-solid fa-minus"></i></button>
+                <input id="onb-meals" type="number" min="2" max="8" value="4" readonly>
+                <button class="stepper-btn" type="button" data-step="1" aria-label="Больше"><i class="fa-solid fa-plus"></i></button>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit" id="onb-save">Сохранить и открыть дневник</button>
+        </form>
+      </section>
+
+      <aside class="onboarding-summary">
+        <div class="summary-card">
+          <span class="eyebrow">твоя норма</span>
+          <div class="summary-kcal"><strong id="onb-kcal">2 000</strong><span>ккал / день</span></div>
+          <div class="summary-bar"><span id="onb-progress"></span></div>
+          <div class="summary-macros">
+            <div><span class="dot dot-p"></span><strong id="onb-protein">0</strong><small>белки, г</small></div>
+            <div><span class="dot dot-f"></span><strong id="onb-fat">0</strong><small>жиры, г</small></div>
+            <div><span class="dot dot-c"></span><strong id="onb-carbs">0</strong><small>углеводы, г</small></div>
+          </div>
+          <dl class="summary-list">
+            <div><dt>Базовый метаболизм</dt><dd><span id="onb-bmr">0</span> ккал</dd></div>
+            <div><dt>Поддержание</dt><dd><span id="onb-maint">0</span> ккал</dd></div>
+            <div><dt>На один приём</dt><dd><span id="onb-per-meal">0</span> ккал</dd></div>
+          </dl>
+          <p class="summary-note">Можно скорректировать вручную в настройках.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ============================== ПРИЛОЖЕНИЕ ============================== -->
+  <div class="page app-page" data-page="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="logo sidebar-logo" href="?page=landing" data-goto="landing">
+        <span class="logo-mark"><span></span></span>
+        <span class="logo-text">Стройняшка</span>
+      </a>
+      <nav class="side-nav" aria-label="Основная навигация">
+        <button class="nav-item active" type="button" data-app-view="diary">
+          <i class="fa-regular fa-calendar-days"></i><span>Дневник</span>
+        </button>
+        <button class="nav-item" type="button" data-app-view="foods">
+          <i class="fa-solid fa-bowl-food"></i><span>База блюд</span>
+        </button>
+        <button class="nav-item" type="button" data-app-view="settings">
+          <i class="fa-solid fa-sliders"></i><span>Настройки</span>
+        </button>
+      </nav>
+      <div class="sidebar-tip">
+        <i class="fa-solid fa-lightbulb"></i>
+        <p>Не знаешь, что за блюдо? Открой «База блюд» → «Оценка состава».</p>
+      </div>
+      <div class="sidebar-foot">
+        <button class="btn btn-outline btn-block install-btn hidden" type="button" data-install>
+          <i class="fa-solid fa-mobile-screen"></i> Установить приложение
+        </button>
+        <div class="user-chip" id="user-chip"><i class="fa-regular fa-circle-user"></i><span>Гость</span></div>
+        <div class="sidebar-actions">
+          <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Сменить тему">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <button class="icon-btn" type="button" id="sign-out" aria-label="Выйти">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="topbar">
+        <button class="icon-btn sidebar-toggle" type="button" data-sidebar-toggle aria-label="Меню">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="topbar-title">
+          <h1 id="topbar-title">Дневник</h1>
+          <p id="topbar-date"></p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="quick-add">
+            <i class="fa-solid fa-plus"></i> Добавить
+          </button>
+        </div>
+      </header>
+
+      <!-- ДНЕВНИК -->
+      <section class="app-view" data-view="diary">
+        <div class="dash-hero">
+          <div class="dash-hero-copy">
+            <span class="eyebrow" id="day-subtitle">сегодня</span>
+            <h2 id="day-title">Дневник</h2>
+            <div class="dash-kcal">
+              <strong id="totals-kcal">0</strong>
+              <span>из <b id="totals-target">2 000</b> ккал</span>
+            </div>
+            <div class="dash-bar"><span id="progress-bar"></span></div>
+            <div class="dash-macros">
+              <div class="macro-card"><span class="dot dot-p"></span><div><small>Белки</small><strong id="totals-protein">0 / 0</strong></div></div>
+              <div class="macro-card"><span class="dot dot-f"></span><div><small>Жиры</small><strong id="totals-fat">0 / 0</strong></div></div>
+              <div class="macro-card"><span class="dot dot-c"></span><div><small>Углеводы</small><strong id="totals-carbs">0 / 0</strong></div></div>
+            </div>
+          </div>
+          <div class="dash-ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-value" id="dash-ring-value" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="dash-ring-label"><strong id="dash-ring-percent">0%</strong><span>нормы</span></div>
+          </div>
+        </div>
+
+        <div class="diary-grid">
+          <div class="diary-col">
+            <div class="card calendar-card">
+              <div class="card-head">
+                <strong id="calendar-month">Месяц</strong>
+                <div class="calendar-actions">
+                  <button class="icon-btn" type="button" id="calendar-prev" aria-label="Предыдущий месяц"><i class="fa-solid fa-chevron-left"></i></button>
+                  <button class="btn btn-ghost btn-xs" type="button" id="calendar-today">Сегодня</button>
+                  <button class="icon-btn" type="button" id="calendar-next" aria-label="Следующий месяц"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+              </div>
+              <div class="calendar-weekdays">
+                <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+              </div>
+              <div class="calendar-grid" id="calendar-grid"></div>
+              <div class="calendar-legend"><span class="legend-dot"></span> есть записи</div>
+            </div>
+
+            <div class="card week-card">
+              <div class="card-head"><strong>Неделя</strong><span class="muted">ккал по дням</span></div>
+              <div class="week-summary" id="week-summary"></div>
+            </div>
+          </div>
+
+          <div class="diary-col diary-col-main">
+            <div class="day-actions">
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-previous"><i class="fa-regular fa-copy"></i> Скопировать вчера</button>
+              <button class="btn btn-ghost btn-sm danger-text" type="button" id="clear-day"><i class="fa-regular fa-trash-can"></i> Очистить день</button>
+            </div>
+            <div class="meals" id="meals-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- БАЗА БЛЮД -->
+      <section class="app-view hidden" data-view="foods">
+        <div class="foods-toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="food-search" type="search" placeholder="Найти блюдо — например, «гречка»" autocomplete="off">
+          </div>
+          <span class="foods-count" id="food-count">0 блюд</span>
+        </div>
+        <div class="chip-scroll" id="food-categories"></div>
+
+        <div class="foods-layout">
+          <div class="foods-list-wrap">
+            <div class="foods-grid" id="foods-grid"></div>
+            <button class="btn btn-outline btn-block" type="button" id="foods-more">Показать ещё</button>
+          </div>
+
+          <aside class="foods-side">
+            <div class="card estimator-card">
+              <div class="card-head"><strong><i class="fa-solid fa-wand-magic-sparkles"></i> Оценка состава</strong></div>
+              <p class="muted">Введи название блюда, которого нет в базе — прикинем КБЖУ на 100 г.</p>
+              <form id="estimator-form">
+                <input id="estimator-input" type="text" placeholder="Например, паста карбонара" autocomplete="off">
+                <button class="btn btn-primary btn-block" type="submit">Оценить</button>
+              </form>
+              <div id="estimator-result" class="estimator-result"></div>
+            </div>
+
+            <div class="card custom-food-card">
+              <div class="card-head"><strong><i class="fa-solid fa-plus"></i> Своё блюдо</strong></div>
+              <form id="custom-food-form" class="stack-form">
+                <label class="field"><span>Название</span><input id="cf-name" type="text" required></label>
+                <label class="field"><span>Категория</span><input id="cf-category" type="text" value="Свои блюда"></label>
+                <div class="form-grid compact">
+                  <label class="field"><span>Ккал / 100 г</span><input id="cf-kcal" type="number" min="0" step="0.1" required></label>
+                  <label class="field"><span>Порция, г</span><input id="cf-serving" type="number" min="1" step="1" value="100"></label>
+                  <label class="field"><span>Белки</span><input id="cf-protein" type="number" min="0" step="0.1" value="0"></label>
+                  <label class="field"><span>Жиры</span><input id="cf-fat" type="number" min="0" step="0.1" value="0"></label>
+                  <label class="field"><span>Углеводы</span><input id="cf-carbs" type="number" min="0" step="0.1" value="0"></label>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit" id="cf-save">Сохранить блюдо</button>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- НАСТРОЙКИ -->
+      <section class="app-view hidden" data-view="settings">
+        <div class="settings-grid">
+          <form class="card settings-form" id="settings-form">
+            <div class="card-head"><strong>Профиль и цель</strong></div>
+            <div class="form-grid">
+              <label class="field field-wide"><span>Имя</span><input id="set-name" type="text"></label>
+              <label class="field">
+                <span>Пол</span>
+                <select id="set-sex"><option value="female">Женский</option><option value="male">Мужской</option></select>
+              </label>
+              <label class="field"><span>Возраст</span><input id="set-age" type="number" min="10" max="120"></label>
+              <label class="field"><span>Вес, кг</span><input id="set-weight" type="number" min="20" max="400" step="0.1"></label>
+              <label class="field"><span>Рост, см</span><input id="set-height" type="number" min="100" max="250" step="0.1"></label>
+              <label class="field">
+                <span>Активность</span>
+                <select id="set-activity">
+                  <option value="sedentary">Сидячая</option>
+                  <option value="light">Лёгкая</option>
+                  <option value="moderate">Средняя</option>
+                  <option value="active">Высокая</option>
+                  <option value="very_active">Очень высокая</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Цель</span>
+                <select id="set-goal"><option value="lose">Похудеть</option><option value="maintain">Держать</option><option value="gain">Набрать</option></select>
+              </label>
+              <label class="field"><span>Приёмов пищи</span><input id="set-meals" type="number" min="2" max="8"></label>
+              <label class="field">
+                <span>Тема</span>
+                <select id="set-theme"><option value="system">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select>
+              </label>
+              <label class="checkbox-field field-wide">
+                <input id="set-manual" type="checkbox">
+                <span>Задать норму вручную</span>
+              </label>
+              <div class="manual-targets hidden field-wide" id="manual-targets">
+                <div class="form-grid compact">
+                  <label class="field"><span>Ккал</span><input id="set-kcal" type="number" min="800" max="10000"></label>
+                  <label class="field"><span>Белки, г</span><input id="set-protein" type="number" min="0" max="1000"></label>
+                  <label class="field"><span>Жиры, г</span><input id="set-fat" type="number" min="0" max="500"></label>
+                  <label class="field"><span>Углеводы, г</span><input id="set-carbs" type="number" min="0" max="2000"></label>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit" id="set-save">Сохранить настройки</button>
+          </form>
+
+          <div class="settings-side">
+            <div class="card">
+              <div class="card-head"><strong>Данные</strong></div>
+              <p class="muted">Выгрузи весь дневник в CSV — открой в Excel или Google Таблицах.</p>
+              <button class="btn btn-outline btn-block" type="button" id="export-csv"><i class="fa-solid fa-file-csv"></i> Экспорт в CSV</button>
+            </div>
+            <div class="card">
+              <div class="card-head"><strong>Пароль</strong></div>
+              <form id="password-form" class="stack-form">
+                <label class="field"><span>Новый пароль</span><input id="pwd-new" type="password" autocomplete="new-password"></label>
+                <label class="field"><span>Повтори пароль</span><input id="pwd-confirm" type="password" autocomplete="new-password"></label>
+                <button class="btn btn-outline btn-block" type="submit">Обновить пароль</button>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-head"><strong>Аккаунт</strong></div>
+              <p class="muted" id="account-email">—</p>
+              <button class="btn btn-ghost btn-block danger-text" type="button" id="sign-out-2"><i class="fa-solid fa-arrow-right-from-bracket"></i> Выйти</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <button class="mobile-nav-item active" type="button" data-app-view="diary">
+        <i class="fa-regular fa-calendar-days"></i><span>Дневник</span>
+      </button>
+      <button class="mobile-nav-item" type="button" data-app-view="foods">
+        <i class="fa-solid fa-bowl-food"></i><span>База</span>
+      </button>
+      <button class="mobile-nav-item" type="button" data-app-view="settings">
+        <i class="fa-solid fa-sliders"></i><span>Настройки</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ============================== МОДАЛКА ============================== -->
   <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-backdrop" data-modal-close></div>
     <div class="modal-panel">
       <div class="modal-head">
-        <h3 id="modal-title">Добавить блюдо</h3>
-        <button class="icon-button" type="button" id="modal-close" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+        <h2 id="modal-title">Выбрать блюдо</h2>
+        <button class="icon-btn" type="button" data-modal-close aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div id="modal-body"></div>
+      <div class="modal-body" id="modal-body"></div>
     </div>
   </div>
 
-  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <div class="toast-root" id="toast-root" aria-live="polite"></div>
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/nutrition.js"></script>
+  <script src="assets/js/foodbase.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
