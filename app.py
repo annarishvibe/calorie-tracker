@@ -1,7 +1,7 @@
-"""Ккал.Дневник — Flask-бэкенд.
+"""Стройняшка — Flask-бэкенд.
 
-Раздаёт интерфейс, справочник блюд и корректную конфигурацию Supabase,
-а также содержит серверную реализацию расчёта суточной нормы.
+Раздаёт интерфейс, справочник блюд, PWA-оболочку и корректную конфигурацию
+Supabase, а также содержит серверную реализацию расчёта суточной нормы.
 """
 
 from __future__ import annotations
@@ -89,6 +89,21 @@ def calculate_nutrition(data: dict) -> dict:
 @app.get("/")
 def index():
     return send_from_directory(BASE_DIR, "index.html")
+
+
+@app.get("/manifest.webmanifest")
+def manifest():
+    """Манифест PWA: установка на домашний экран телефона."""
+    return send_from_directory(BASE_DIR, "manifest.webmanifest", mimetype="application/manifest+json")
+
+
+@app.get("/sw.js")
+def service_worker():
+    """Service worker для офлайн-оболочки."""
+    response = send_from_directory(BASE_DIR, "sw.js", mimetype="application/javascript")
+    response.headers["Cache-Control"] = "no-cache"
+    response.headers["Service-Worker-Allowed"] = "/"
+    return response
 
 
 @app.get("/api/health")
